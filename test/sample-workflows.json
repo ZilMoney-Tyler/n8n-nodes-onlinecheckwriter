@@ -1,0 +1,67 @@
+{
+  "name": "OnlineCheckWriter Test Workflows",
+  "nodes": [
+    {
+      "parameters": {
+        "resource": "check",
+        "operation": "create",
+        "bankAccountId": "={{ $env.OCW_TEST_BANK_ACCOUNT_ID }}",
+        "payee": "John Smith",
+        "amount": 150.50,
+        "additionalFields": {
+          "memo": "Invoice #12345",
+          "addressLine1": "123 Main St",
+          "city": "San Francisco",
+          "state": "CA",
+          "zip": "94105"
+        }
+      },
+      "name": "Create Check",
+      "type": "n8n-nodes-onlinecheckwriter.onlineCheckWriter",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "resource": "payment",
+        "operation": "virtualCard",
+        "cardType": "single",
+        "amount": 500,
+        "cardholderName": "Test User",
+        "additionalOptions": {
+          "merchantCategory": "online",
+          "notes": "For SaaS subscriptions"
+        }
+      },
+      "name": "Create Virtual Card",
+      "type": "n8n-nodes-onlinecheckwriter.onlineCheckWriter",
+      "typeVersion": 1,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "resource": "check",
+        "operation": "mail",
+        "checkId": "{{ $json.check_id }}",
+        "mailType": "first_class"
+      },
+      "name": "Mail Check",
+      "type": "n8n-nodes-onlinecheckwriter.onlineCheckWriter",
+      "typeVersion": 1,
+      "position": [650, 300]
+    }
+  ],
+  "connections": {
+    "Create Check": {
+      "main": [
+        [
+          {
+            "node": "Mail Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

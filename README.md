@@ -1,48 +1,215 @@
-![Banner image](https://user-images.githubusercontent.com/10284570/173569848-c624317f-42b1-45a6-ab09-f0ea3c247648.png)
+# n8n-nodes-onlinecheckwriter
 
-# n8n-nodes-starter
+<p align="center">
+  <img src="https://raw.githubusercontent.com/yourusername/n8n-nodes-onlinecheckwriter/main/assets/banner.png" alt="OnlineCheckWriter for n8n" width="600">
+</p>
 
-This repo contains example nodes to help you get started building your own custom integrations for [n8n](https://n8n.io). It includes the node linter and other dependencies.
+<p align="center">
+  <a href="https://www.npmjs.com/package/n8n-nodes-onlinecheckwriter"><img src="https://img.shields.io/npm/v/n8n-nodes-onlinecheckwriter.svg" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/n8n-nodes-onlinecheckwriter"><img src="https://img.shields.io/npm/dm/n8n-nodes-onlinecheckwriter.svg" alt="npm downloads"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License"></a>
+</p>
 
-To make your custom node available to the community, you must create it as an npm package, and [submit it to the npm registry](https://docs.npmjs.com/packages-and-modules/contributing-packages-to-the-registry).
+This is an n8n community node that provides a complete integration with [OnlineCheckWriter](https://www.onlinecheckwriter.com/) for check printing, mailing, ACH payments, wire transfers, virtual cards, and more.
 
-If you would like your node to be available on n8n cloud you can also [submit your node for verification](https://docs.n8n.io/integrations/creating-nodes/deploy/submit-community-nodes/).
+## 🚀 Features
 
-## Prerequisites
+### ✅ Check Operations (7 operations)
+- **Create Check** - Generate checks programmatically
+- **Get Check** - Retrieve check details
+- **List Checks** - View all checks with filtering
+- **Void Check** - Cancel issued checks
+- **Print Check** - Generate PDFs (supports bulk printing)
+- **Email Check** - Send checks electronically
+- **Mail Check** - Physical USPS mailing with tracking
 
-You need the following installed on your development machine:
+### 💳 Payment Operations (3 operations)
+- **Virtual Card** - Create single-use or multi-use virtual cards
+- **Wire Transfer** - Send domestic and international wires
+- **Credit Card** - Process credit card payments
 
-* [git](https://git-scm.com/downloads)
-* Node.js and npm. Minimum version Node 20. You can find instructions on how to install both using nvm (Node Version Manager) for Linux, Mac, and WSL [here](https://github.com/nvm-sh/nvm). For Windows users, refer to Microsoft's guide to [Install NodeJS on Windows](https://docs.microsoft.com/en-us/windows/dev-environment/javascript/nodejs-on-windows).
-* Install n8n with:
-  ```
-  npm install n8n -g
-  ```
-* Recommended: follow n8n's guide to [set up your development environment](https://docs.n8n.io/integrations/creating-nodes/build/node-development-environment/).
+### 👥 Payee Management
+- **Create Payee** - Add individuals or businesses with full details
 
-## Using this starter
+### 📄 Document Operations
+- **Mail Document** - Send PDFs via USPS
+- **Save Payment Form** - Capture custom form payments
 
-These are the basic steps for working with the starter. For detailed guidance on creating and publishing nodes, refer to the [documentation](https://docs.n8n.io/integrations/creating-nodes/).
+## 📦 Installation
 
-1. [Generate a new repository](https://github.com/n8n-io/n8n-nodes-starter/generate) from this template repository.
-2. Clone your new repo:
-   ```
-   git clone https://github.com/<your organization>/<your-repo-name>.git
-   ```
-3. Run `npm i` to install dependencies.
-4. Open the project in your editor.
-5. Browse the examples in `/nodes` and `/credentials`. Modify the examples, or replace them with your own nodes.
-6. Update the `package.json` to match your details.
-7. Run `npm run lint` to check for errors or `npm run lintfix` to automatically fix errors when possible.
-8. Test your node locally. Refer to [Run your node locally](https://docs.n8n.io/integrations/creating-nodes/test/run-node-locally/) for guidance.
-9. Replace this README with documentation for your node. Use the [README_TEMPLATE](README_TEMPLATE.md) to get started.
-10. Update the LICENSE file to use your details.
-11. [Publish](https://docs.npmjs.com/packages-and-modules/contributing-packages-to-the-registry) your package to npm.
+### Community Node (Recommended)
+In n8n, go to **Settings** > **Community Nodes** and search for:
+```
+n8n-nodes-onlinecheckwriter
+```
 
-## More information
+### Manual Installation
+```bash
+npm install -g n8n-nodes-onlinecheckwriter
+```
 
-Refer to our [documentation on creating nodes](https://docs.n8n.io/integrations/creating-nodes/) for detailed information on building your own nodes.
+### Local Development
+```bash
+git clone https://github.com/yourusername/n8n-nodes-onlinecheckwriter.git
+cd n8n-nodes-onlinecheckwriter
+npm install
+npm run build
+npm link
+cd ~/.n8n/nodes
+npm link n8n-nodes-onlinecheckwriter
+n8n start
+```
 
-## License
+## 🔑 Authentication
 
-[MIT](https://github.com/n8n-io/n8n-nodes-starter/blob/master/LICENSE.md)
+1. Sign up for [OnlineCheckWriter](https://www.onlinecheckwriter.com/)
+2. Get your API key from the dashboard
+3. In n8n, add OnlineCheckWriter credentials:
+   - **API Key**: Your OnlineCheckWriter API key
+   - **Environment**: Choose Sandbox for testing or Production
+   - **Auto-validate Bank**: Enable to check bank verification
+   - **Auto-check Balance**: Enable to verify sufficient funds
+
+## 📖 Usage Examples
+
+### Example 1: Create and Mail a Check
+```json
+{
+  "resource": "check",
+  "operation": "create",
+  "bankAccountId": "bnk_xxxxx",
+  "payee": "John Smith",
+  "amount": 250.00,
+  "additionalFields": {
+    "memo": "Invoice Payment",
+    "addressLine1": "123 Main St",
+    "city": "New York",
+    "state": "NY",
+    "zip": "10001"
+  }
+}
+```
+
+### Example 2: Create Virtual Card
+```json
+{
+  "resource": "payment",
+  "operation": "virtualCard",
+  "cardType": "single",
+  "amount": 500.00,
+  "cardholderName": "Marketing Team",
+  "additionalOptions": {
+    "merchantCategory": "online",
+    "notes": "For Facebook Ads"
+  }
+}
+```
+
+### Example 3: Send Wire Transfer
+```json
+{
+  "resource": "payment",
+  "operation": "wireTransfer",
+  "amount": 5000.00,
+  "recipientName": "ABC Corporation",
+  "recipientAccountNumber": "123456789",
+  "recipientRoutingNumber": "021000021",
+  "recipientBankName": "Chase Bank"
+}
+```
+
+## 🔄 Workflow Templates
+
+### Accounts Payable Automation
+1. **Trigger**: New approved invoice in accounting system
+2. **Create Check** with invoice details
+3. **Email or Mail** check based on vendor preference
+4. **Update** invoice status
+
+### Expense Reimbursement
+1. **Trigger**: Approved expense report
+2. **Create** ACH payment or check
+3. **Send** notification to employee
+4. **Log** in accounting system
+
+### Virtual Card for Subscriptions
+1. **Trigger**: Monthly/recurring
+2. **Create** virtual card with spending limit
+3. **Use** for SaaS subscriptions
+4. **Track** and reconcile
+
+## ⚙️ Configuration
+
+### Bank Account Verification
+Before creating checks, ensure your bank account is verified in OnlineCheckWriter dashboard.
+
+### Balance Requirements
+The node can automatically check your OCW account balance before transactions. Enable this in credentials.
+
+### Sandbox Testing
+Use the sandbox environment for testing:
+- No real money is moved
+- Test all operations safely
+- Same API structure as production
+
+## 🐛 Troubleshooting
+
+### Common Issues
+
+**"Bank account not verified"**
+- Verify your bank account in the OCW dashboard
+- Wait for micro-deposit verification (1-2 business days)
+
+**"Insufficient balance"**
+- Add funds to your OCW account
+- Check if auto-balance checking is enabled
+
+**"Invalid routing number"**
+- Ensure 9-digit ABA routing number
+- Verify with your bank
+
+### Debug Mode
+Enable debug logging in n8n:
+```bash
+export N8N_LOG_LEVEL=debug
+n8n start
+```
+
+## 📊 API Limits
+
+- **Rate Limit**: 100 requests per minute
+- **Bulk Operations**: Up to 100 checks per print request
+- **File Size**: PDFs up to 10MB for mailing
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## 📝 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE.md) file for details.
+
+## 🔗 Resources
+
+- [OnlineCheckWriter API Documentation](https://docs.onlinecheckwriter.com/)
+- [n8n Documentation](https://docs.n8n.io/)
+- [Support Forum](https://community.n8n.io/)
+- [Report Issues](https://github.com/yourusername/n8n-nodes-onlinecheckwriter/issues)
+
+## 💖 Credits
+
+Created and maintained by [Your Name/Company]
+
+Special thanks to:
+- OnlineCheckWriter team for API support
+- n8n community for feedback and testing
+
+---
+
+*Note: This is a community node and is not officially affiliated with OnlineCheckWriter or n8n.*

@@ -1,9 +1,13 @@
 {
-  "name": "n8n-nodes-<...>",
+  "name": "n8n-nodes-onlinecheckwriter",
   "version": "0.1.0",
-  "description": "",
+  "description": "OnlineCheckWriter integration for n8n - check printing, mailing, and ACH payments",
   "keywords": [
-    "n8n-community-node-package"
+    "n8n-community-node-package",
+    "onlinecheckwriter",
+    "check-printing",
+    "ach-payments",
+    "mail-checks"
   ],
   "license": "MIT",
   "homepage": "",
@@ -33,12 +37,10 @@
   "n8n": {
     "n8nNodesApiVersion": 1,
     "credentials": [
-      "dist/credentials/ExampleCredentialsApi.credentials.js",
-      "dist/credentials/HttpBinApi.credentials.js"
+      "dist/credentials/OnlineCheckWriterApi.credentials.js"
     ],
     "nodes": [
-      "dist/nodes/ExampleNode/ExampleNode.node.js",
-      "dist/nodes/HttpBin/HttpBin.node.js"
+      "dist/nodes/OnlineCheckWriter/OnlineCheckWriter.node.js"
     ]
   },
   "devDependencies": {
